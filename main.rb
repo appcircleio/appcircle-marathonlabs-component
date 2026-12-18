@@ -16,14 +16,6 @@ def env_has_key(key)
   !ENV[key].nil? && ENV[key] != '' ? ENV[key] : abort("Missing #{key}.")
 end
 
-platform = ENV['AC_PLATFORM_TYPE']
-output_dir = env_has_key('AC_OUTPUT_DIR')
-app_path = env_has_key('AC_MARATHON_APP_PATH')
-test_app_path = env_has_key('AC_MARATHON_UITEST_RUNNER_APP_PATH')
-api_key = env_has_key('AC_MARATHON_API_KEY')
-test_name = env_has_key('AC_MARATHON_TEST_NAME')
-marathon_base_url = (ENV['AC_MARATHON_BASE_URL'].to_s.empty? ? 'https://github.com/MarathonLabs/marathon-cloud-cli/releases/download' : ENV['AC_MARATHON_BASE_URL']).chomp('/')
-
 def run_command(command)
   puts "@@[command] #{command}"
   return if system(command)
@@ -83,6 +75,16 @@ def run_marathon(output_dir, app_path, test_app_path, api_key, test_name, platfo
   run_command(command)
 end
 
-prepare_marathon_cli(marathon_base_url)
-run_marathon(output_dir, app_path, test_app_path, api_key, test_name, platform)
-puts 'Marathon finished with success. There are no failed test cases.'
+if __FILE__ == $PROGRAM_NAME
+  platform = ENV['AC_PLATFORM_TYPE']
+  output_dir = env_has_key('AC_OUTPUT_DIR')
+  app_path = env_has_key('AC_MARATHON_APP_PATH')
+  test_app_path = env_has_key('AC_MARATHON_UITEST_RUNNER_APP_PATH')
+  api_key = env_has_key('AC_MARATHON_API_KEY')
+  test_name = env_has_key('AC_MARATHON_TEST_NAME')
+  marathon_base_url = (ENV['AC_MARATHON_BASE_URL'].to_s.empty? ? 'https://github.com/MarathonLabs/marathon-cloud-cli/releases/download' : ENV['AC_MARATHON_BASE_URL']).chomp('/')
+
+  prepare_marathon_cli(marathon_base_url)
+  run_marathon(output_dir, app_path, test_app_path, api_key, test_name, platform)
+  puts 'Marathon finished with success. There are no failed test cases.'
+end

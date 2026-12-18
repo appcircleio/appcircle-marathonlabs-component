@@ -11,3 +11,13 @@
 ## Optional Inputs
 
 - `AC_MARATHON_BASE_URL`: Base URL of the [marathon-cloud CLI](https://github.com/MarathonLabs/marathon-cloud-cli) release downloads. Defaults to `https://github.com/MarathonLabs/marathon-cloud-cli/releases/download`. The step downloads the pinned CLI (1.0.68) for the runner platform and verifies its checksum. When `marathon-cloud` is already on PATH, the step skips the download.
+
+## Running tests
+
+Requires [RSpec](https://rspec.info) gem and Ruby standard library (Coverage, REXML). No Gemfile or Bundler needed.
+
+```bash
+ruby test/test_main.rb
+```
+
+A coverage report is printed at the end of each run.
