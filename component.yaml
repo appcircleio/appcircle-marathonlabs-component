@@ -36,7 +36,12 @@ inputs:
 - key: "AC_MARATHON_BASE_URL"
   isRequired: false
   title: Marathon Cloud CLI Download Base URL
-  description: "Base URL of the marathon-cloud CLI release downloads. Defaults to: https://github.com/MarathonLabs/marathon-cloud-cli/releases/download. The step skips the download when marathon-cloud is already on PATH."
+  description: "Base URL of the marathon-cloud CLI release downloads. Defaults to: https://github.com/MarathonLabs/marathon-cloud-cli/releases/download. When no CLI version is selected, the step skips the download if marathon-cloud is already on PATH."
+  helpText:
+- key: "AC_MARATHON_CLI_VERSION"
+  isRequired: false
+  title: Marathon Cloud CLI Version
+  description: "Version of the marathon-cloud CLI in x.y.z format. Defaults to 1.0.68. If you use a custom download base URL, it must also serve the checksums.txt file of the selected version."
   helpText:
 processFilename: ruby
 processArguments: '%AC_STEP_TEMP%/main.rb'
